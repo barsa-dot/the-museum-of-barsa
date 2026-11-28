@@ -1,0 +1,1606 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barsarani Sahoo — Interactive Portfolio</title>
+
+  <!-- Google Fonts: Instrument Serif, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: '#4A0E2E',
+            burgundyDeep: '#240515',
+            burgundyMid: '#6E1644',
+            blush: '#FDF2F8',
+            blushCard: '#FCE7F3',
+            blushBorder: '#F9A8D4',
+            champagne: '#F6D5B0',
+            roseGold: '#E8A87C',
+            coralGlow: '#FB7185',
+            inkDark: '#1F0714'
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --burgundy: #4A0E2E;
+      --burgundy-deep: #240515;
+      --blush: #FDF2F8;
+      --blush-card: #FCE7F3;
+      --champagne: #F6D5B0;
+      --rose-gold: #E8A87C;
+      --spring-ease: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-duration: 520ms;
+    }
+
+    body {
+      background-color: var(--blush);
+      color: #1F0714;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* High-Tech Cyber Grid Overlay */
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(246, 213, 176, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 213, 176, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .blush-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(74, 14, 46, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 14, 46, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Choreographed Entrance & Kinetic Animations */
+    @keyframes scanlineMove {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(450%); }
+    }
+
+    @keyframes pulseRoseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(246, 213, 176, 0.55); }
+      50% { box-shadow: 0 0 24px 5px rgba(251, 113, 133, 0.35); }
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes tickerMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes heroEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.94);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-160%) skewX(-20deg); opacity: 0; }
+      40% { opacity: 0.45; }
+      100% { transform: translateX(240%) skewX(-20deg); opacity: 0; }
+    }
+
+    .spring-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--spring-duration) var(--spring-ease), box-shadow 280ms var(--smooth-ease), border-color 220ms ease;
+    }
+    .spring-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(246, 213, 176, 0.3), transparent);
+      transform: translateX(-170%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .spring-card:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+    .spring-card:hover::after {
+      animation: sheenSweep 820ms var(--smooth-ease);
+    }
+    .spring-card:active {
+      transform: scale(0.975);
+    }
+
+    .spring-enter {
+      opacity: 0;
+      animation: heroEntrance 780ms var(--spring-ease) forwards;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    .float-bob {
+      animation: floatBob 4.2s ease-in-out infinite;
+    }
+
+    .scanline-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(251, 113, 133, 0.16), transparent);
+      animation: scanlineMove 4.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .neon-pulse {
+      animation: pulseRoseGold 2.6s infinite;
+    }
+
+    .daisy-orbit {
+      animation: slowSpin 24s linear infinite;
+    }
+    .daisy-orbit:hover {
+      animation-duration: 8s;
+    }
+
+    .ring-spin-slow {
+      animation: slowSpin 16s linear infinite;
+    }
+    .ring-spin-rev {
+      animation: reverseSpin 12s linear infinite;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMarquee 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      z-index: 60;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #4A0E2E 0%, #FB7185 50%, #F6D5B0 100%);
+      pointer-events: none;
+    }
+
+    .dock-pill.is-active {
+      background-color: #F6D5B0 !important;
+      color: #240515 !important;
+      font-weight: 700;
+    }
+      html { scroll-padding-top: 5rem; }
+    :focus-visible { outline: 3px solid #b8d645; outline-offset: 3px; }
+    .article-trigger { display: block; width: 100%; text-align: left; }
+    .article-trigger > span { display: block; }
+    .prototype-dialog {
+      width: min(calc(100% - 2rem), 42rem);
+      max-height: calc(100dvh - 2rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 1.4rem;
+      background: transparent;
+      overflow: auto;
+    }
+    .prototype-dialog::backdrop { background: #240b17cc; }
+    #cmd-modal { max-width: 32rem; }
+    #contact-preview { overflow-wrap: anywhere; }
+    #draggable-pass { touch-action: pan-y; }
+    @media (max-width: 1023px) { html { scroll-padding-top: 7rem; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne selection:text-burgundyDeep">
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Top Telemetry Ticker -->
+  <div class="bg-burgundyDeep text-champagne border-b border-champagne/25 py-1.5 overflow-hidden text-[11px] font-mono">
+    <div class="marquee-track gap-8 px-4">
+      <span>✦ BARSARANI SAHOO // DUAL-DEGREE: B.TECH (REVA UNIVERSITY • 9.57 FIRST-YEAR SGPA) &amp; BBA DBE (IIM BANGALORE)</span>
+      <span>◆ 60+ PUBLISHED EDUCATION &amp; CAREER BLOGS ON ACHIVIA</span>
+      <span>◆ IIM BANGALORE BLUEPRINT BHARAT: DESI ZAYKA STRATEGY</span>
+      <span>◆ INDUSTRY OUTREACH COORDINATOR — IIMB BBA DBE PARTNERSHIP CELL</span>
+      <span>◆ AUTHORDNA WRITING PATTERN ANALYZER • TASKNEST • FACTCHECKAI</span>
+      <span>✦ BARSARANI SAHOO // DUAL-DEGREE: B.TECH (REVA UNIVERSITY • 9.57 FIRST-YEAR SGPA) &amp; BBA DBE (IIM BANGALORE)</span>
+      <span>◆ 60+ PUBLISHED EDUCATION &amp; CAREER BLOGS ON ACHIVIA</span>
+      <span>◆ IIM BANGALORE BLUEPRINT BHARAT: DESI ZAYKA STRATEGY</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-burgundy/95 backdrop-blur-md text-blush border-b border-champagne/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#overview" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne to-roseGold text-burgundyDeep font-serif text-xl font-bold flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
+          B
+        </div>
+        <div>
+          <p class="font-serif text-lg leading-none text-white">Barsarani Sahoo</p>
+          <p class="font-mono text-[10px] text-champagne mt-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-coralGlow animate-ping"></span>
+            <span id="ist-clock">BLR • LIVE</span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Nav Dock -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-burgundyDeep/90 border border-pink-300/20 text-xs font-mono">
+        <a href="#overview" data-section="overview" class="dock-pill is-active px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Overview</a>
+        <a href="#arcade-hub" data-section="arcade-hub" class="dock-pill px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Arcade</a>
+        <a href="#projects" data-section="projects" class="dock-pill px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Projects</a>
+        <a href="#kinetic-lab" data-section="kinetic-lab" class="dock-pill px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Motion Lab</a>
+        <a href="#leadership" data-section="leadership" class="dock-pill px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Leadership</a>
+        <a href="#education" data-section="education" class="dock-pill px-3 py-1.5 rounded-xl text-pink-100 hover:text-champagne transition-all">Education</a>
+      </nav>
+
+      <!-- Live XP Scoreboard Pill & Search -->
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-burgundyDeep border border-champagne/50 font-mono text-xs flex items-center gap-2" title="Interactive Portfolio XP">
+          <span class="text-pink-200">LVL <strong id="hud-level" class="text-champagne">1</strong></span>
+          <span class="text-pink-400">|</span>
+          <span class="text-champagne font-bold"><span id="hud-xp">120</span> XP</span>
+        </div>
+        <button onclick="openCmdPalette()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold spring-card">
+          ⌘K Search
+        </button>
+      </div>
+    </div>
+    <nav aria-label="Mobile navigation" class="lg:hidden flex justify-center gap-1 border-t border-pink-300/20 px-2 text-xs font-semibold">
+      <a href="#projects" class="px-3 py-2.5 hover:text-champagne">Projects</a>
+      <a href="#arcade-hub" class="px-3 py-2.5 hover:text-champagne">Arcade</a>
+      <a href="#leadership" class="px-3 py-2.5 hover:text-champagne">Leadership</a>
+      <a href="#contact" class="px-3 py-2.5 hover:text-champagne">Contact</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. HERO: BURGUNDY × BLUSH × CHAMPAGNE ROSE-GOLD COMMAND DECK -->
+    <section id="overview" class="py-12 sm:py-16 bg-gradient-to-br from-burgundyDeep via-burgundy to-burgundyMid text-blush border-b-4 border-champagne relative overflow-hidden">
+      <div class="cyber-grid-bg absolute inset-0 opacity-60 pointer-events-none"></div>
+      <div class="scanline-bar"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundyDeep/90 border border-champagne/50 font-mono text-[11px] text-champagne mb-6 spring-enter" style="--stagger: 40ms;">
+          <span class="w-2 h-2 rounded-full bg-coralGlow animate-pulse"></span>
+          <span>BENGALURU • DUAL-DEGREE BUILDER (REVA UNIVERSITY × IIM BANGALORE BBA DBE)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Copy (7 Cols) -->
+          <div class="lg:col-span-7 space-y-5">
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.03] tracking-tight spring-enter" style="--stagger: 120ms;">
+              Engineering <span class="italic text-champagne">thoughtful software</span>, digital business strategy, and high-clarity content.
+            </h1>
+            <p class="text-sm sm:text-base text-pink-100/90 leading-relaxed max-w-2xl spring-enter" style="--stagger: 220ms;">
+              I’m <strong class="text-white">Barsarani Sahoo</strong>—pursuing a <span class="text-champagne font-medium">B.Tech at REVA University</span> (9.57 first-year SGPA) alongside a <span class="text-champagne font-medium">BBA in Digital Business &amp; Entrepreneurship at IIM Bangalore</span>. From writing-pattern diagnostics in AuthorDNA to WhatsApp-first cloud kitchen strategy and 60+ published guides at ACHIVIA, I connect code, user psychology, and business outcomes.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1 spring-enter" style="--stagger: 320ms;">
+              <a href="#arcade-hub" onclick="awardXP(15, 'Entered Arcade Arena')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold shadow-lg neon-pulse spring-card">
+                Play Interactive Arcade (+XP) ↓
+              </a>
+              <a href="#projects" class="px-5 py-3 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs font-semibold spring-card">
+                Explore 4 Flagship Case Studies
+              </a>
+              <button onclick="openCmdPalette()" class="px-4 py-3 rounded-xl bg-burgundyDeep/80 border border-pink-300/30 text-pink-100 font-mono text-xs spring-card">
+                Quick Search (⌘K)
+              </button>
+            </div>
+
+            <!-- Verified Baseline Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 spring-enter" style="--stagger: 420ms;">
+              <div class="p-3.5 rounded-2xl bg-burgundyDeep/85 border border-pink-300/20 spring-card">
+                <p class="font-mono text-[10px] text-pink-300 uppercase">ACHIVIA Bylines</p>
+                <p class="font-serif text-3xl text-champagne mt-0.5">60+ Blogs</p>
+                <p class="text-[11px] text-pink-200/80">Published on site</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-burgundyDeep/85 border border-pink-300/20 spring-card">
+                <p class="font-mono text-[10px] text-pink-300 uppercase">REVA 1st Yr SGPA</p>
+                <p class="font-serif text-3xl text-white mt-0.5">9.57</p>
+                <p class="text-[11px] text-pink-200/80">9.90 S1 • 9.24 S2</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-burgundyDeep/85 border border-pink-300/20 spring-card">
+                <p class="font-mono text-[10px] text-pink-300 uppercase">Desi Zayka Baseline</p>
+                <p class="font-serif text-3xl text-champagne mt-0.5">90% / 35%</p>
+                <p class="text-[11px] text-pink-200/80">App reliance / fee</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-burgundyDeep/85 border border-pink-300/20 spring-card">
+                <p class="font-mono text-[10px] text-pink-300 uppercase">Dual-Degree</p>
+                <p class="font-serif text-3xl text-white mt-0.5">2 Tracks</p>
+                <p class="text-[11px] text-pink-200/80">REVA × IIM Bangalore</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Parallax Builder Pass & Custom Portrait (5 Cols) -->
+          <div id="hero-parallax-deck" onmousemove="tiltHeroDeck(event)" onmouseleave="resetHeroDeck()" class="lg:col-span-5 rounded-3xl bg-burgundyDeep/95 border-2 border-champagne/45 p-5 shadow-2xl space-y-4 spring-enter float-bob" style="--stagger: 260ms;">
+            <div class="flex items-center justify-between border-b border-pink-300/20 pb-3">
+              <span class="font-mono text-[11px] text-champagne">BUILDER PASS // DRAG &amp; FLICK</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-champagne/15 text-champagne">BATCH 3 • IIMB DBE</span>
+            </div>
+
+            <!-- Draggable Blush Card with Custom Illustrated Portrait -->
+            <div id="draggable-pass" onpointerdown="dragBuilderPass(event)" class="p-4 rounded-2xl bg-gradient-to-br from-blushCard via-pink-100 to-rose-100 text-burgundyDeep border-2 border-champagne shadow-xl cursor-grab active:cursor-grabbing select-none">
+              <div class="flex items-center justify-between border-b border-burgundy/15 pb-2 mb-3">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-burgundy text-champagne font-bold">DUAL-DEGREE CREDENTIAL</span>
+                <span class="font-mono text-[10px] font-bold text-burgundyMid">#BS-2026</span>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <!-- Stylized Editorial Portrait Avatar with Orbital Rings -->
+                <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="w-16 h-16 rounded-2xl bg-burgundyDeep border-2 border-champagne shadow-md overflow-hidden">
+                    <defs>
+                      <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#4A0E2E" />
+                        <stop offset="100%" stop-color="#240515" />
+                      </linearGradient>
+                      <linearGradient id="blazerGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#F6D5B0" />
+                        <stop offset="100%" stop-color="#E8A87C" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="100" height="100" fill="url(#avatarBg)" />
+                    <!-- Cyber Halo -->
+                    <circle cx="50" cy="48" r="38" fill="none" stroke="#FB7185" stroke-width="1.2" stroke-dasharray="4 3" class="ring-spin-slow" />
+                    <circle cx="50" cy="48" r="32" fill="none" stroke="#F6D5B0" stroke-width="0.9" stroke-dasharray="8 4" class="ring-spin-rev" />
+                    <!-- Hair Back -->
+                    <path d="M27 46 C26 24, 74 24, 73 46 L76 74 L24 74 Z" fill="#1A0410" />
+                    <!-- Shoulders / Blazer -->
+                    <path d="M20 96 C22 74, 78 74, 80 96 Z" fill="url(#blazerGrad)" />
+                    <path d="M42 75 L50 88 L58 75 Z" fill="#FDF2F8" />
+                    <!-- Neck & Face -->
+                    <rect x="44" y="58" width="12" height="14" rx="5" fill="#F2C6B4" />
+                    <ellipse cx="50" cy="44" rx="15" ry="18" fill="#F7D1C1" />
+                    <!-- Hair Front Bangs -->
+                    <path d="M35 40 C36 25, 64 25, 65 40 C60 32, 44 31, 35 40 Z" fill="#1A0410" />
+                    <!-- Stylish Glasses -->
+                    <rect x="38" y="41" width="10" height="7" rx="2" fill="none" stroke="#4A0E2E" stroke-width="1.6" />
+                    <rect x="52" y="41" width="10" height="7" rx="2" fill="none" stroke="#4A0E2E" stroke-width="1.6" />
+                    <line x1="48" y1="44" x2="52" y2="44" stroke="#4A0E2E" stroke-width="1.6" />
+                    <!-- Eyes & Smile -->
+                    <circle cx="43" cy="44.5" r="1.4" fill="#240515" />
+                    <circle cx="57" cy="44.5" r="1.4" fill="#240515" />
+                    <path d="M46 52 Q50 55.5 54 52" fill="none" stroke="#881337" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-serif text-2xl leading-none text-burgundyDeep">Barsarani Sahoo</p>
+                  <p class="font-mono text-[10px] text-burgundyMid font-semibold mt-1">B.Tech (REVA) × BBA DBE (IIM Bangalore)</p>
+                  <p class="font-mono text-[10px] text-burgundy/75 mt-0.5">Writer (60+ Blogs) • Full-Stack &amp; Strategy</p>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-burgundy/15 grid grid-cols-2 gap-2 font-mono text-[10px]">
+                <div><span class="text-burgundy/60">ROLE:</span> Outreach Coord.</div>
+                <div><span class="text-burgundy/60">ACHIVIA:</span> 60+ Articles</div>
+              </div>
+            </div>
+
+            <!-- Quick Project Launchers -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openProjectCaseModal('desi-zayka')" class="p-3 rounded-xl bg-burgundy/80 hover:bg-burgundyMid border border-pink-300/25 text-left spring-card">
+                <p class="font-mono text-[10px] text-champagne">IIMB BLUEPRINT</p>
+                <p class="font-serif text-lg text-white">Desi Zayka</p>
+              </button>
+              <button onclick="openProjectCaseModal('authordna')" class="p-3 rounded-xl bg-burgundy/80 hover:bg-burgundyMid border border-pink-300/25 text-left spring-card">
+                <p class="font-mono text-[10px] text-champagne">STYLE DIAGNOSTIC</p>
+                <p class="font-serif text-lg text-white">AuthorDNA</p>
+              </button>
+              <button onclick="openProjectCaseModal('tasknest')" class="p-3 rounded-xl bg-burgundy/80 hover:bg-burgundyMid border border-pink-300/25 text-left spring-card">
+                <p class="font-mono text-[10px] text-champagne">LOCAL-FIRST RPG</p>
+                <p class="font-serif text-lg text-white">TaskNest</p>
+              </button>
+              <button onclick="openProjectCaseModal('factcheck')" class="p-3 rounded-xl bg-burgundy/80 hover:bg-burgundyMid border border-pink-300/25 text-left spring-card">
+                <p class="font-mono text-[10px] text-champagne">LIAR + FEVER</p>
+                <p class="font-serif text-lg text-white">FactCheckAI</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE ARCADE & SCOREBOARD (2 FUN PLAYABLE GAMES) -->
+    <section id="arcade-hub" class="py-14 blush-grid-bg border-b-2 border-burgundy/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-burgundy text-champagne">02 // INTERACTIVE ARCADE &amp; LEADERBOARD</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-burgundyDeep mt-2">Playable Strategy &amp; Pattern Mini-Games</h2>
+            <p class="text-sm text-burgundy/80 mt-1">Test your reflexes in <strong>Kitchen Rush</strong> or challenge your memory in <strong>AuthorDNA Signal Decoder</strong> to climb the live scoreboard!</p>
+          </div>
+
+          <!-- Live Leaderboard Summary Badge -->
+          <div class="p-3.5 rounded-2xl bg-burgundyDeep text-blush border-2 border-champagne flex items-center gap-4 shadow-lg">
+            <div>
+              <p class="font-mono text-[10px] text-pink-300">YOUR SESSION SCORE</p>
+              <p class="font-mono text-xl font-bold text-champagne"><span id="board-total-xp">120</span> XP • <span id="board-rank-title">Seedling Builder</span></p>
+            </div>
+            <button onclick="resetSessionScores()" class="px-2.5 py-1.5 rounded-lg bg-burgundy hover:bg-burgundyMid text-[10px] font-mono text-pink-200 border border-pink-300/20">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- GAME 1: DESI ZAYKA — KITCHEN RUSH COMBO ARCADE (5 Cols) -->
+          <div class="lg:col-span-5 rounded-3xl bg-burgundyDeep text-blush border-2 border-burgundy p-5 flex flex-col justify-between shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] text-champagne uppercase">MINI-GAME 01 // CANVAS COMBO ARCADE</span>
+                <h3 class="font-serif text-2xl text-white">Kitchen Rush: Direct Order</h3>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-burgundy border border-champagne/40 text-champagne">
+                BEST: <strong id="game1-best">0</strong>
+              </span>
+            </div>
+
+            <p class="text-xs text-pink-200">
+              Catch <span class="text-champagne font-mono">WhatsApp Orders (+15 × Combo)</span> &amp; <span class="text-amber-300 font-mono">Bulk Thalis (+30)</span> while dodging <span class="text-coralGlow font-mono">35% Fee Traps (-15)</span>!
+            </p>
+
+            <div class="relative rounded-2xl overflow-hidden border border-champagne/30 bg-[#18030E]">
+              <canvas tabindex="0" aria-label="Kitchen Rush game. Use the left and right arrow keys to move." id="route-game-canvas" class="w-full h-56 block cursor-crosshair"></canvas>
+              <div id="game1-overlay" class="absolute inset-0 bg-burgundyDeep/85 flex flex-col items-center justify-center p-4 text-center space-y-3">
+                <p class="font-serif text-2xl text-champagne">Kitchen Rush Arcade</p>
+                <p class="font-mono text-[11px] text-pink-200">20s Sprint • Chain direct orders for 2x &amp; 3x combo multipliers</p>
+                <button onclick="startRouteGame()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold spring-card">
+                  Launch 20s Rush ▶
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between font-mono text-xs text-pink-200">
+              <span>SCORE: <strong id="game1-score" class="text-champagne">0</strong></span>
+              <span>COMBO: <strong id="game1-combo" class="text-coralGlow">1x</strong></span>
+              <span>TIME: <strong id="game1-time" class="text-white">20s</strong></span>
+            </div>
+          </div>
+
+          <!-- GAME 2: AUTHORDNA — NEURAL SIGNAL PATTERN DECODER (4 Cols) -->
+          <div class="lg:col-span-4 rounded-3xl bg-blushCard text-burgundyDeep border-2 border-burgundy/25 p-5 flex flex-col justify-between shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] text-burgundyMid font-bold uppercase">MINI-GAME 02 // PATTERN MEMORY</span>
+                <h3 class="font-serif text-2xl text-burgundyDeep">Signal Decoder</h3>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-burgundy text-champagne">
+                ROUND: <strong id="simon-round">0</strong>
+              </span>
+            </div>
+
+            <p id="simon-status" class="text-xs text-burgundy/85 font-medium">
+              Watch the 4-node writing signature flash, then repeat the exact sequence to earn +30 XP per round!
+            </p>
+
+            <!-- 4 Interactive Pattern Pads -->
+            <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-burgundyDeep border border-burgundy">
+              <button id="pad-0" onclick="handleSignalPad(0)" class="h-20 rounded-xl bg-burgundy hover:bg-burgundyMid border-2 border-champagne/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
+                01 // SYNTAX
+              </button>
+              <button id="pad-1" onclick="handleSignalPad(1)" class="h-20 rounded-xl bg-rose-900 hover:bg-rose-800 border-2 border-pink-300/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
+                02 // CADENCE
+              </button>
+              <button id="pad-2" onclick="handleSignalPad(2)" class="h-20 rounded-xl bg-pink-900 hover:bg-pink-800 border-2 border-roseGold/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
+                03 // DICTION
+              </button>
+              <button id="pad-3" onclick="handleSignalPad(3)" class="h-20 rounded-xl bg-fuchsia-950 hover:bg-fuchsia-900 border-2 border-coralGlow/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
+                04 // RHYTHM
+              </button>
+            </div>
+
+            <button id="simon-start-btn" onclick="startSignalGame()" class="w-full py-2.5 rounded-xl bg-burgundy hover:bg-burgundyMid text-champagne font-mono text-xs font-semibold spring-card">
+              Start Pattern Sequence ▶
+            </button>
+          </div>
+
+          <!-- LIVE SCOREBOARD STANDINGS (3 Cols) -->
+          <div class="lg:col-span-3 rounded-3xl bg-white border-2 border-burgundy/20 p-5 flex flex-col justify-between shadow-xl space-y-4">
+            <div>
+              <span class="font-mono text-[10px] text-burgundyMid font-bold uppercase">HALL OF METRICS</span>
+              <h3 class="font-serif text-2xl text-burgundyDeep mt-0.5">Live Scoreboard</h3>
+              <p class="text-[11px] text-burgundy/75 mt-1">Portfolio milestones &amp; your live session rank.</p>
+            </div>
+
+            <div id="scoreboard-rows" class="space-y-2.5 font-mono text-xs">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="p-3 rounded-xl bg-blushCard border border-burgundy/15 font-mono text-[11px] text-burgundyDeep">
+              TIP: Play Kitchen Rush, crack Signal Decoder rounds, or inspect case studies to level up!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOUR FLAGSHIP CASE STUDIES -->
+    <section id="projects" class="py-14 bg-white border-b-2 border-burgundy/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-bold">03 // EVIDENCE-FIRST CASE STUDIES</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-burgundyDeep mt-2">Business Strategy, Systems, Product &amp; ML</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterCaseStudies('all')" data-cat="all" class="case-filter-btn px-3.5 py-2 rounded-xl bg-burgundy text-champagne font-mono text-xs font-semibold spring-card">All (4)</button>
+            <button onclick="filterCaseStudies('business')" data-cat="business" class="case-filter-btn px-3.5 py-2 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs spring-card">Business</button>
+            <button onclick="filterCaseStudies('tech')" data-cat="tech" class="case-filter-btn px-3.5 py-2 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs spring-card">Engineering</button>
+            <button onclick="filterCaseStudies('product')" data-cat="product" class="case-filter-btn px-3.5 py-2 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs spring-card">Product</button>
+            <button onclick="filterCaseStudies('analytics')" data-cat="analytics" class="case-filter-btn px-3.5 py-2 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs spring-card">Analytics / ML</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KINETIC MOTION LAB (SLIDING TOGGLE + ORBITAL DAISY) -->
+    <section id="kinetic-lab" class="py-14 bg-burgundyDeep text-blush border-b-4 border-champagne relative overflow-hidden">
+      <div class="cyber-grid-bg absolute inset-0 opacity-40 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-champagne">04 // INTERACTIVE CAPABILITY STAGE</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white mt-1">Stack Matrix &amp; Orbital About Switch</h2>
+          </div>
+
+          <!-- Tactile Sliding Toggle -->
+          <div class="flex items-center gap-3 p-2 rounded-2xl bg-burgundy border border-champagne/40">
+            <span id="lab-label-left" class="font-mono text-xs font-bold text-champagne px-2">TECH STACK</span>
+            <button id="lab-toggle-btn" onclick="toggleMotionLabView()" class="relative w-16 h-8 rounded-full bg-burgundyDeep p-1 flex items-center cursor-pointer border border-pink-300/30">
+              <span id="lab-toggle-thumb" class="w-6 h-6 rounded-full bg-champagne shadow-md transform transition-transform duration-500 translate-x-0"></span>
+            </button>
+            <span id="lab-label-right" class="font-mono text-xs text-pink-200 px-2">ORBITAL BIO</span>
+          </div>
+        </div>
+
+        <!-- View A: Interactive Tech Matrix -->
+        <div id="lab-view-stack" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- View B: Blush & Burgundy Orbital Daisy Bio -->
+        <div id="lab-view-orbit" class="hidden rounded-3xl bg-gradient-to-r from-burgundy via-burgundyMid to-pink-900 border-2 border-champagne/50 p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-lg space-y-3 text-center md:text-left">
+              <span class="font-mono text-xs text-champagne uppercase tracking-widest">WRITER × ENGINEER × STRATEGIST</span>
+              <h3 class="font-serif text-3xl sm:text-5xl text-white">Why I build tools like AuthorDNA &amp; Desi Zayka</h3>
+              <p class="text-sm text-pink-100 leading-relaxed">
+                Publishing 60+ education and career blogs at ACHIVIA inspired me to engineer AuthorDNA to analyze writing patterns and style metrics. Working with a Bengaluru cloud kitchen for IIM Bangalore’s Blueprint Bharat inspired a practical WhatsApp-first ordering route.
+              </p>
+            </div>
+
+            <!-- Spinning Blush & Champagne Daisy -->
+            <div class="relative w-64 h-64 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 240 240" class="w-full h-full daisy-orbit drop-shadow-2xl">
+                <g transform="translate(120,120)">
+                  <ellipse cx="0" cy="-66" rx="25" ry="46" fill="#FCE7F3" />
+                  <ellipse cx="0" cy="66" rx="25" ry="46" fill="#FCE7F3" />
+                  <ellipse cx="-66" cy="0" rx="46" ry="25" fill="#FCE7F3" />
+                  <ellipse cx="66" cy="0" rx="46" ry="25" fill="#FCE7F3" />
+                  <ellipse cx="-46" cy="-46" rx="25" ry="46" transform="rotate(-45 -46 -46)" fill="#FBCFE8" />
+                  <ellipse cx="46" cy="-46" rx="25" ry="46" transform="rotate(45 46 -46)" fill="#FBCFE8" />
+                  <ellipse cx="-46" cy="46" rx="25" ry="46" transform="rotate(45 -46 46)" fill="#FBCFE8" />
+                  <ellipse cx="46" cy="46" rx="25" ry="46" transform="rotate(-45 46 46)" fill="#FBCFE8" />
+                </g>
+              </svg>
+              <a href="#leadership" class="absolute -top-2 px-3 py-1 rounded-xl bg-burgundyDeep text-champagne border border-champagne font-mono text-[11px] font-bold spring-card">LEADERSHIP</a>
+              <a href="#education" class="absolute px-4 py-2 rounded-full bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold shadow-xl border-2 border-burgundyDeep spring-card">9.57 SGPA</a>
+              <a href="#projects" class="absolute -bottom-2 px-3 py-1 rounded-xl bg-burgundyDeep text-pink-100 border border-pink-300/40 font-mono text-[11px] spring-card">60+ BLOGS</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEADERSHIP, WORK & ACHIVIA BYLINES -->
+    <section id="leadership" class="py-14 blush-grid-bg border-b-2 border-burgundy/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-burgundy text-champagne">05 // LEADERSHIP, WORK &amp; PUBLISHED BYLINES</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-burgundyDeep mt-2">Industry Outreach, Event Operations &amp; Editorial Work</h2>
+        </div>
+
+        <!-- 4 Leadership & Work Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Role 1 -->
+          <div class="p-6 rounded-3xl bg-white border-2 border-burgundy/15 shadow-sm space-y-3 spring-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-burgundy text-champagne font-bold">PARTNERSHIP CELL • BATCH 3</span>
+              <span class="font-mono text-[11px] text-burgundyMid font-semibold">IIM Bangalore BBA DBE</span>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundyDeep">Industry Outreach Coordinator</h3>
+            <p class="text-xs sm:text-sm text-burgundy/85 leading-relaxed">
+              Selected as a Batch 3 coordinator following a probation and interview process. Responsible for researching companies, identifying relevant contacts, writing structured outreach messages, following up, and exploring live project opportunities—highlighted by initiating the <strong>Quanfluence</strong> introduction.
+            </p>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="p-6 rounded-3xl bg-white border-2 border-burgundy/15 shadow-sm space-y-3 spring-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-bold">60+ PUBLISHED BLOGS</span>
+              <span class="font-mono text-[11px] text-burgundyMid font-semibold">ACHIVIA</span>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundyDeep">Content Developer &amp; Blog Writer</h3>
+            <p class="text-xs sm:text-sm text-burgundy/85 leading-relaxed">
+              Research and write student-focused education and career content across standardized testing and STEM pathways—including the Digital SAT, ACT Science, GRE policy changes, cybersecurity study options, and biomedical engineering versus biotechnology—with <strong>60+ blogs published on ACHIVIA's site</strong>.
+            </p>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="p-6 rounded-3xl bg-white border-2 border-burgundy/15 shadow-sm space-y-3 spring-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-blushCard text-burgundyDeep font-bold border border-burgundy/20">TECH COMMUNITY OPS</span>
+              <span class="font-mono text-[11px] text-burgundyMid font-semibold">REVA University</span>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundyDeep">Event Management Team — AWS Student Builder Group</h3>
+            <p class="text-xs sm:text-sm text-burgundy/85 leading-relaxed">
+              Coordinated session logistics, attendee flow, and run-of-show checkpoints for student cloud-builder workshops—ensuring smooth stage transitions, speaker readiness, and timely schedule execution.
+            </p>
+          </div>
+
+          <!-- Role 4 -->
+          <div class="p-6 rounded-3xl bg-white border-2 border-burgundy/15 shadow-sm space-y-3 spring-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-blushCard text-burgundyDeep font-bold border border-burgundy/20">LIVE STAGE COORDINATION</span>
+              <span class="font-mono text-[11px] text-burgundyMid font-semibold">TEDxREVA University</span>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundyDeep">Speaker Management Volunteer</h3>
+            <p class="text-xs sm:text-sm text-burgundy/85 leading-relaxed">
+              Supported speaker onboarding, backstage cues, and real-time schedule alignment on event day—demonstrating clear communication and composure in a live environment where minute-by-minute timing matters.
+            </p>
+          </div>
+        </div>
+
+        <!-- Featured Published Articles Under Byline -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-burgundyDeep text-blush border-2 border-champagne/40 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pink-300/20 pb-4">
+            <div>
+              <span class="font-mono text-[10px] text-champagne uppercase">FEATURED BYLINES • 60+ PUBLISHED ARTICLES ON ACHIVIA</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-white mt-0.5">Selected Education &amp; Career Research Articles</h3>
+            </div>
+            <span class="font-mono text-xs px-3 py-1 rounded-full bg-burgundy border border-champagne/40 text-champagne">By Barsarani Sahoo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" onclick="openArticlePreview(0)" class="article-trigger p-4 rounded-2xl bg-burgundy/90 hover:bg-burgundyMid border border-pink-300/20 cursor-pointer space-y-2 spring-card">
+              <span class="font-mono text-[10px] text-champagne">ACHIVIA • TESTING STRATEGY</span>
+              <span class="font-serif text-xl text-white leading-snug">Digital SAT &amp; ACT Science: Navigating Updated Exam Formats</span>
+              <span class="text-xs text-pink-200/85">Actionable breakdown of adaptive section structures, pacing strategies, and score-reporting updates for applicants.</span>
+              <span class="font-mono text-[11px] text-champagne pt-1">Read Summary →</span>
+            </button>
+
+            <button type="button" onclick="openArticlePreview(1)" class="article-trigger p-4 rounded-2xl bg-burgundy/90 hover:bg-burgundyMid border border-pink-300/20 cursor-pointer space-y-2 spring-card">
+              <span class="font-mono text-[10px] text-champagne">ACHIVIA • STEM DEGREE COMPARISON</span>
+              <span class="font-serif text-xl text-white leading-snug">Biomedical Engineering vs. Biotechnology: Curriculum &amp; Career Fit</span>
+              <span class="text-xs text-pink-200/85">Side-by-side comparison of lab research tracks, medical device engineering, and graduate specialization options.</span>
+              <span class="font-mono text-[11px] text-champagne pt-1">Read Summary →</span>
+            </button>
+
+            <button type="button" onclick="openArticlePreview(2)" class="article-trigger p-4 rounded-2xl bg-burgundy/90 hover:bg-burgundyMid border border-pink-300/20 cursor-pointer space-y-2 spring-card">
+              <span class="font-mono text-[10px] text-champagne">ACHIVIA • POLICY &amp; CYBER CAREERS</span>
+              <span class="font-serif text-xl text-white leading-snug">GRE Policy Shifts &amp; High-Growth Cybersecurity Study Pathways</span>
+              <span class="text-xs text-pink-200/85">Evaluating test-optional graduate admissions alongside global cybersecurity degree prerequisites.</span>
+              <span class="font-mono text-[11px] text-champagne pt-1">Read Summary →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPACT DUAL-DEGREE EDUCATION & CONTACT BRIEFING -->
+    <section id="education" class="py-14 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Dual-Degree Academic Record (6 Cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-md bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-bold">06 // DUAL-DEGREE EDUCATION</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-burgundyDeep mt-2">Academic Record</h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- REVA University -->
+            <div class="p-5 rounded-3xl bg-blushCard border-2 border-burgundy/20 space-y-3 spring-card">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-burgundyMid font-bold">UNDERGRADUATE ENGINEERING</span>
+                  <h3 class="font-serif text-2xl text-burgundyDeep">Bachelor of Technology (B.Tech)</h3>
+                  <p class="text-xs font-medium text-burgundy/80">REVA University, Bengaluru</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-burgundy text-champagne font-mono text-xs font-bold shrink-0">
+                  9.57 AVG SGPA
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-burgundy/15 font-mono text-xs">
+                <div class="p-2.5 rounded-xl bg-white text-center">
+                  <p class="text-[10px] text-burgundy/70">SEMESTER 1</p>
+                  <p class="font-bold text-burgundyDeep text-sm mt-0.5">9.90 SGPA</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white text-center">
+                  <p class="text-[10px] text-burgundy/70">SEMESTER 2</p>
+                  <p class="font-bold text-burgundyDeep text-sm mt-0.5">9.24 SGPA</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-burgundyDeep text-center">
+                  <p class="text-[10px] text-pink-200">1ST YR AVG</p>
+                  <p class="font-bold text-champagne text-sm mt-0.5">9.57 SGPA</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- IIM Bangalore -->
+            <div class="p-5 rounded-3xl bg-burgundyDeep text-blush border-2 border-champagne/50 space-y-2 spring-card">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-champagne">MANAGEMENT &amp; VENTURE DEGREE</span>
+                  <h3 class="font-serif text-2xl text-white">BBA in Digital Business &amp; Entrepreneurship</h3>
+                  <p class="text-xs text-pink-200">Indian Institute of Management Bangalore (IIM Bangalore)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-[10px] font-bold">
+                  BATCH 3
+                </span>
+              </div>
+              <p class="text-xs text-pink-200/85 pt-1">
+                Applied venture strategy (Blueprint Bharat — Desi Zayka) &amp; Industry Outreach Coordinator at the BBA DBE Partnership Cell.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Executive Outreach Card (6 Cols) -->
+        <div id="contact" class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-blush border-2 border-burgundy/20 space-y-4 shadow-sm">
+          <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded bg-burgundy text-champagne font-bold">CONNECT &amp; COLLABORATE</span>
+          <h3 class="font-serif text-3xl text-burgundyDeep">Draft an Outreach Note</h3>
+          <p class="text-xs text-burgundy/80">
+            Reach out for product/software internships, analytics projects, or editorial collaborations.
+          </p>
+
+          <div class="space-y-3">
+            <input aria-label="Your name and organization" id="contact-name" type="text" placeholder="Your Name & Organization" oninput="syncContactNote()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-burgundy/20 text-xs text-burgundyDeep" />
+            <select aria-label="Topic" id="contact-focus" onchange="syncContactNote()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-burgundy/20 text-xs text-burgundyDeep font-medium">
+              <option value="Software / Full-Stack Engineering Role">Software / Full-Stack Engineering Role</option>
+              <option value="Product Management / Strategy Internship">Product Management / Strategy Internship</option>
+              <option value="Data Analytics / Applied ML Collaboration">Data Analytics / Applied ML Collaboration</option>
+              <option value="Technical Content & Editorial Advisory">Technical Content &amp; Editorial Advisory</option>
+            </select>
+            <textarea aria-label="Message" id="contact-msg" rows="3" placeholder="Share role context or project goals..." oninput="syncContactNote()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-burgundy/20 text-xs text-burgundyDeep"></textarea>
+          </div>
+
+          <pre id="contact-preview" class="p-3.5 rounded-2xl bg-burgundyDeep text-champagne font-mono text-[11px] whitespace-pre-wrap leading-relaxed"></pre>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="copyContactMemo()" class="px-4 py-2.5 rounded-xl bg-burgundy hover:bg-burgundyMid text-champagne font-mono text-xs font-bold spring-card">
+              Copy note
+            </button>
+            <a href="https://github.com/barsa-dot" class="px-4 py-2.5 rounded-xl border border-burgundy text-burgundy font-mono text-xs font-bold">GitHub profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-burgundyDeep text-pink-200 border-t-2 border-champagne/40 text-xs font-mono">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Barsarani Sahoo • REVA University × IIM Bangalore BBA DBE</p>
+      <div class="flex items-center gap-4">
+        <a href="#overview" class="text-champagne hover:underline">Top ↑</a>
+        <a href="#arcade-hub" class="hover:text-champagne">Arcade</a>
+        <a href="#projects" class="hover:text-champagne">Case Studies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Study & Article Modal -->
+  <dialog id="detail-modal" class="prototype-dialog" aria-labelledby="dm-title">
+    <div class="w-full max-w-2xl rounded-3xl bg-white border-2 border-champagne shadow-2xl overflow-hidden spring-enter">
+      <div class="px-6 py-4 bg-burgundy text-blush flex items-center justify-between">
+        <div>
+          <span id="dm-badge" class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-champagne text-burgundyDeep font-bold">CASE STUDY</span>
+          <h3 id="dm-title" class="font-serif text-2xl text-white mt-1">Title</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="px-3 py-1.5 rounded-xl bg-burgundyDeep text-champagne font-mono text-xs border border-champagne/40">Close ✕</button>
+      </div>
+      <div id="dm-body" class="p-6 space-y-4 text-sm text-burgundyDeep max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </dialog>
+
+  <!-- Command Palette Modal (Cmd+K) -->
+  <dialog id="cmd-modal" class="prototype-dialog" aria-label="Search portfolio">
+    <div class="w-full max-w-lg rounded-2xl bg-burgundyDeep text-blush border-2 border-champagne shadow-2xl overflow-hidden">
+      <div class="p-3 border-b border-pink-300/20 flex items-center gap-2">
+        <span class="font-mono text-xs text-champagne px-2">⌘K</span>
+        <input aria-label="Search portfolio" id="cmd-search-input" type="text" placeholder="Search Desi Zayka, AuthorDNA, TaskNest, FactCheckAI, IIMB..." oninput="filterCmdItems(this.value)" class="w-full bg-transparent text-sm text-white outline-none" />
+        <button onclick="closeCmdPalette()" class="font-mono text-xs text-pink-300 px-2">ESC</button>
+      </div>
+      <div id="cmd-list" class="p-2 max-h-64 overflow-y-auto space-y-1"></div>
+    </div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // 1. PROJECT & EDITORIAL CONTENT DATA
+    // =========================================================================
+    const CASE_STUDIES = [
+      {
+        id: 'desi-zayka',
+        category: 'business',
+        badge: 'IIM BANGALORE BLUEPRINT BHARAT • BUSINESS STRATEGY',
+        title: 'Desi Zayka — Small Business Digital Strategy',
+        metricTag: 'Starting Point: 90% Aggregator Reliance • 35% Commission',
+        summary: 'Worked with a Bengaluru cloud kitchen relying on delivery platforms for ~90% of its orders with a reported 35% commission. Built a direct website featuring the full menu, daily meals, bulk-order enquiries, and WhatsApp ordering, plus structured customer review replies.',
+        highlights: [
+          'Original Problem: ~90% dependence on third-party delivery aggregators and 35% commission pressure on unit margins.',
+          'Why WhatsApp Ordering: Zero app-download friction for repeat Bengaluru customers, instant menu confirmation, and direct bulk/daily meal negotiation.',
+          'Customer Journey & Retention: Menu discovery → Daily meal / bulk enquiry → One-tap WhatsApp order → Thoughtful customer review responses.'
+        ],
+        demoType: 'whatsapp'
+      },
+      {
+        id: 'authordna',
+        category: 'tech',
+        badge: 'PYTHON / FASTAPI • JAVASCRIPT',
+        title: 'AuthorDNA — Writing Analysis Tool',
+        metricTag: 'Style Metrics and Writing Patterns',
+        summary: 'Built a writing analysis tool that helps readers compare sentence rhythm, vocabulary and structural patterns.',
+        highlights: [
+          'Motivation: Inspired directly by researching and writing 60+ education and career blogs at ACHIVIA.',
+          'Architecture: Python/FastAPI analysis with a JavaScript frontend.',
+          'What Readers Learn: How sentence length, vocabulary and punctuation vary across writing samples.'
+        ],
+        demoType: 'authordna'
+      },
+      {
+        id: 'tasknest',
+        category: 'product',
+        badge: 'REACT • TYPESCRIPT • VITE • TAILWIND',
+        title: 'TaskNest — Gamified Task Manager',
+        metricTag: 'Local-First Storage • XP, Levels & Virtual Garden',
+        summary: 'Built a local-first gamified task manager featuring task sections, subtasks, XP progression, user levels, a growing virtual garden, and full JSON export.',
+        highlights: [
+          'End-to-End Product Flow: Create sectioned task → Break into subtasks → Complete items to earn XP & level up → Watch virtual garden visibly bloom.',
+          'Why Local-First Storage: Instant zero-latency responsiveness, complete offline privacy without mandatory sign-ups, and portable JSON backup/export.',
+          'Visual Feedback Loop: The virtual garden turns abstract task completion streaks into tangible visual progress.'
+        ],
+        demoType: 'tasknest'
+      },
+      {
+        id: 'factcheck',
+        category: 'analytics',
+        badge: 'LIAR & FEVER DATASETS • CPU-CONSTRAINED ML (12 GB RAM)',
+        title: 'FactCheckAI — Machine Learning Experiment',
+        metricTag: 'TF-IDF (LogReg / RF) + MiniLM Embeddings (No GPU)',
+        summary: 'Explored automated claim classification using LIAR and FEVER datasets, comparing TF-IDF baselines (Logistic Regression and Random Forests) alongside MiniLM sentence embeddings computed locally on a 12 GB RAM CPU-only machine.',
+        highlights: [
+          'Experimental Setup: Evaluated across LIAR and FEVER benchmarks under strict 12 GB RAM / no-GPU hardware constraints.',
+          'Model Comparison: Benchmarked sparse TF-IDF + Logistic Regression & Random Forest classifiers against dense MiniLM sentence embeddings.',
+          'Key Takeaway: Framed honestly as an empirical baseline study—identifying what precision/recall/F1 scores reveal about surface lexical cues vs. multi-hop evidence retrieval.'
+        ],
+        demoType: 'factcheck'
+      }
+    ];
+
+    const PUBLISHED_ARTICLES = [
+      {
+        title: 'Digital SAT & ACT Science: Navigating Updated Exam Formats',
+        date: 'Published on ACHIVIA • 60+ Articles Portfolio',
+        body: 'Researched and authored a comprehensive student guide comparing the adaptive Digital SAT format with updated ACT Science section options, helping applicants plan realistic prep timelines and target score benchmarks.'
+      },
+      {
+        title: 'Biomedical Engineering vs. Biotechnology: Curriculum & Career Fit',
+        date: 'Published on ACHIVIA • 60+ Articles Portfolio',
+        body: 'A structured decision framework contrasting hardware/instrumentation-heavy Biomedical Engineering programs with wet-lab and bioprocess-focused Biotechnology degrees across undergraduate and master’s pathways.'
+      },
+      {
+        title: 'GRE Policy Shifts & High-Growth Cybersecurity Study Pathways',
+        date: 'Published on ACHIVIA • 60+ Articles Portfolio',
+        body: 'Analyzed recent GRE test-optional admissions trends alongside technical prerequisites, certifications, and specialization tracks for students pursuing cybersecurity degrees.'
+      }
+    ];
+
+    const TECH_STACK_ITEMS = [
+      { name: 'Python / FastAPI', tag: 'AuthorDNA Backend' },
+      { name: 'React & TypeScript', tag: 'TaskNest UI' },
+      { name: 'Vite & Tailwind', tag: 'Rapid Frontend' },
+      { name: 'Docker & CF Workers', tag: 'Containers' },
+      { name: 'Scikit-Learn & MiniLM', tag: 'FactCheckAI ML' },
+      { name: 'Style & Cadence NLP', tag: 'Writing Diagnostics' },
+      { name: 'WhatsApp Commerce', tag: 'Desi Zayka Flow' },
+      { name: 'C / Systems Basics', tag: 'REVA B.Tech' },
+      { name: 'B2B Outreach', tag: 'IIMB Partnership Cell' },
+      { name: 'Editorial SEO (60+ Blogs)', tag: 'ACHIVIA Bylines' },
+      { name: 'Live Event Ops', tag: 'TEDxREVA & AWS' },
+      { name: 'JSON Local-First', tag: 'State Architecture' }
+    ];
+
+    // =========================================================================
+    // 2. LIVE XP SCOREBOARD & MINI-GAMES STATE
+    // =========================================================================
+    let sessionXP = 120;
+    let game1Best = 0;
+    let game1Running = false;
+    let game1Timer = null;
+    let game1Raf = null;
+
+    // Signal Decoder (Simon-style memory sequence) state
+    let simonSequence = [];
+    let simonUserStep = 0;
+    let simonLocked = true;
+    let simonRound = 0;
+
+    function awardXP(points, reason) {
+      sessionXP += points;
+      updateScoreboardUI();
+      if (reason) showToast(`+${points} XP • ${reason}`);
+    }
+
+    function getRankTitle(xp) {
+      if (xp >= 450) return 'Venture Architect';
+      if (xp >= 300) return 'Systems Strategist';
+      if (xp >= 200) return 'Sprint Builder';
+      return 'Seedling Builder';
+    }
+
+    function updateScoreboardUI() {
+      const level = Math.floor(sessionXP / 100) + 1;
+      const rank = getRankTitle(sessionXP);
+      const hudLvl = document.getElementById('hud-level');
+      const hudXp = document.getElementById('hud-xp');
+      const boardXp = document.getElementById('board-total-xp');
+      const boardRank = document.getElementById('board-rank-title');
+      if (hudLvl) hudLvl.textContent = level;
+      if (hudXp) hudXp.textContent = sessionXP;
+      if (boardXp) boardXp.textContent = sessionXP;
+      if (boardRank) boardRank.textContent = rank;
+
+      const rows = [
+        { name: 'ACHIVIA Bylines', val: '60+ BLOGS', highlight: false },
+        { name: 'REVA 1st Yr SGPA', val: '9.57 / 10', highlight: false },
+        { name: 'Kitchen Rush Best', val: game1Best + ' PTS', highlight: false },
+        { name: 'You (Live Session)', val: sessionXP + ' XP', highlight: true }
+      ];
+      const box = document.getElementById('scoreboard-rows');
+      if (box) {
+        box.innerHTML = rows.map((r, idx) => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border ${
+            r.highlight
+              ? 'bg-burgundyDeep text-champagne border-champagne font-bold'
+              : 'bg-blush text-burgundyDeep border-burgundy/15'
+          }">
+            <span>#0${idx + 1} ${r.name}</span>
+            <span>${r.val}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function resetSessionScores() {
+      sessionXP = 120;
+      game1Best = 0;
+      const bestEl = document.getElementById('game1-best');
+      if (bestEl) bestEl.textContent = '0';
+      updateScoreboardUI();
+      showToast('Session scoreboard reset to 120 XP');
+    }
+
+    // Mini-Game 1: Kitchen Rush Combo Arcade (Canvas)
+    function startRouteGame() {
+      const canvas = document.getElementById('route-game-canvas');
+      const overlay = document.getElementById('game1-overlay');
+      if (!canvas || !overlay) return;
+
+      overlay.classList.add('hidden');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 360;
+      canvas.height = rect.height || 224;
+      const ctx = canvas.getContext('2d');
+
+      let score = 0;
+      let combo = 1;
+      let timeLeft = 20;
+      let playerX = canvas.width / 2;
+      const items = [];
+      const particles = [];
+      game1Running = true;
+
+      document.getElementById('game1-score').textContent = '0';
+      document.getElementById('game1-combo').textContent = '1x';
+      document.getElementById('game1-time').textContent = '20s';
+
+      const moveHandler = (e) => {
+        const b = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        playerX = Math.max(28, Math.min(canvas.width - 28, clientX - b.left));
+      };
+      canvas.onmousemove = moveHandler;
+      canvas.ontouchmove = moveHandler;
+      canvas.onkeydown = (event) => {
+        if (!game1Running || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowLeft' ? -1 : 1;
+        playerX = Math.max(28, Math.min(canvas.width - 28, playerX + direction * 22));
+      };
+      canvas.focus({ preventScroll: true });
+
+      if (game1Timer) clearInterval(game1Timer);
+      game1Timer = setInterval(() => {
+        timeLeft -= 1;
+        const tEl = document.getElementById('game1-time');
+        if (tEl) tEl.textContent = timeLeft + 's';
+        if (timeLeft <= 0) {
+          clearInterval(game1Timer);
+          game1Running = false;
+          if (score > game1Best) {
+            game1Best = score;
+            document.getElementById('game1-best').textContent = game1Best;
+          }
+          if (score > 0) awardXP(Math.min(100, Math.round(score / 2)), 'Kitchen Rush Combo');
+          overlay.classList.remove('hidden');
+          overlay.innerHTML = `
+            <p class="font-serif text-2xl text-champagne">Rush Complete: ${score} pts</p>
+            <p class="font-mono text-[11px] text-pink-200">Direct WhatsApp routes beat 35% fee traps!</p>
+            <button onclick="startRouteGame()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold spring-card">Play Again ↻</button>
+          `;
+        }
+      }, 1000);
+
+      let frame = 0;
+      function loop() {
+        if (!game1Running) return;
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Subtle track line
+        ctx.strokeStyle = 'rgba(246, 213, 176, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height - 28);
+        ctx.lineTo(canvas.width, canvas.height - 28);
+        ctx.stroke();
+
+        // Spawn falling items (WA Order, Gold Bulk Thali, or 35% Fee Trap)
+        if (frame % 22 === 0) {
+          const roll = Math.random();
+          const type = roll > 0.82 ? 'bulk' : roll > 0.34 ? 'wa' : 'trap';
+          items.push({
+            x: 24 + Math.random() * (canvas.width - 48),
+            y: -12,
+            vy: 2.5 + Math.random() * 2.1,
+            type
+          });
+        }
+
+        // Player kitchen paddle
+        ctx.fillStyle = '#F6D5B0';
+        ctx.beginPath();
+        ctx.roundRect(playerX - 32, canvas.height - 26, 64, 14, 7);
+        ctx.fill();
+
+        // Particles
+        for (let p = particles.length - 1; p >= 0; p--) {
+          const pt = particles[p];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.life -= 1;
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x, pt.y, 3, 3);
+          if (pt.life <= 0) particles.splice(p, 1);
+        }
+
+        // Update & draw items
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.y += it.vy;
+
+          ctx.fillStyle = it.type === 'bulk' ? '#FBBF24' : it.type === 'wa' ? '#F6D5B0' : '#FB7185';
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.type === 'bulk' ? 12 : 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#240515';
+          ctx.font = 'bold 9px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(it.type === 'bulk' ? 'BULK' : it.type === 'wa' ? 'WA' : '35%', it.x, it.y + 3);
+
+          // Catch check
+          if (it.y >= canvas.height - 34 && it.y <= canvas.height - 10 && Math.abs(it.x - playerX) < 38) {
+            if (it.type === 'trap') {
+              score = Math.max(0, score - 15);
+              combo = 1;
+            } else {
+              const base = it.type === 'bulk' ? 30 : 15;
+              score += base * combo;
+              combo = Math.min(4, combo + 1);
+            }
+            for (let k = 0; k < 7; k++) {
+              particles.push({
+                x: it.x,
+                y: it.y,
+                vx: (Math.random() - 0.5) * 4,
+                vy: -Math.random() * 3,
+                life: 16,
+                color: it.type === 'trap' ? '#FB7185' : '#F6D5B0'
+              });
+            }
+            document.getElementById('game1-score').textContent = score;
+            document.getElementById('game1-combo').textContent = combo + 'x';
+            items.splice(i, 1);
+          } else if (it.y > canvas.height + 16) {
+            items.splice(i, 1);
+          }
+        }
+
+        game1Raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Mini-Game 2: AuthorDNA Neural Signal Pattern Decoder
+    function flashSignalPad(idx) {
+      const pad = document.getElementById('pad-' + idx);
+      if (!pad) return;
+      pad.classList.add('ring-4', 'ring-champagne', 'scale-95', 'brightness-150');
+      setTimeout(() => {
+        pad.classList.remove('ring-4', 'ring-champagne', 'scale-95', 'brightness-150');
+      }, 340);
+    }
+
+    function playSignalSequence() {
+      simonLocked = true;
+      const statusEl = document.getElementById('simon-status');
+      if (statusEl) statusEl.textContent = 'Watch the pattern carefully...';
+      simonSequence.forEach((padIdx, step) => {
+        setTimeout(() => {
+          flashSignalPad(padIdx);
+          if (step === simonSequence.length - 1) {
+            setTimeout(() => {
+              simonLocked = false;
+              simonUserStep = 0;
+              if (statusEl) statusEl.textContent = `Your turn! Repeat all ${simonSequence.length} signal nodes.`;
+            }, 400);
+          }
+        }, (step + 1) * 560);
+      });
+    }
+
+    function startSignalGame() {
+      simonSequence = [Math.floor(Math.random() * 4)];
+      simonRound = 1;
+      document.getElementById('simon-round').textContent = simonRound;
+      playSignalSequence();
+    }
+
+    function handleSignalPad(idx) {
+      if (simonLocked) return;
+      flashSignalPad(idx);
+      const statusEl = document.getElementById('simon-status');
+      if (idx !== simonSequence[simonUserStep]) {
+        simonLocked = true;
+        if (statusEl) statusEl.textContent = `Mismatch on node 0${idx + 1}! You cleared ${simonRound - 1} round(s). Press Start to retry.`;
+        return;
+      }
+      simonUserStep += 1;
+      if (simonUserStep === simonSequence.length) {
+        awardXP(30, `Signal Decoder Round ${simonRound}`);
+        simonRound += 1;
+        document.getElementById('simon-round').textContent = simonRound;
+        simonSequence.push(Math.floor(Math.random() * 4));
+        setTimeout(playSignalSequence, 650);
+      }
+    }
+
+    // =========================================================================
+    // 3. CASE STUDIES & INTERACTIVE SANDBOXES
+    // =========================================================================
+    function renderCaseStudies(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+      const items = filter === 'all' ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.category === filter);
+      grid.innerHTML = items.map((c) => `
+        <article class="p-6 rounded-3xl bg-blush border-2 border-burgundy/15 flex flex-col justify-between space-y-5 shadow-sm spring-card">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-burgundy text-champagne font-bold">${c.badge}</span>
+            </div>
+            <h3 class="font-serif text-3xl text-burgundyDeep leading-tight">${c.title}</h3>
+            <p class="font-mono text-xs text-burgundyMid font-semibold">${c.metricTag}</p>
+            <p class="text-xs sm:text-sm text-burgundy/85 leading-relaxed">${c.summary}</p>
+            <ul class="space-y-1.5 pt-2 border-t border-burgundy/10 text-xs text-burgundyDeep">
+              ${c.highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-burgundyMid font-bold">◆</span><span>${h}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="openProjectCaseModal('${c.id}')" class="w-full py-3 rounded-xl bg-burgundyDeep hover:bg-burgundy text-champagne font-mono text-xs font-bold transition-colors">
+            Inspect Interactive Walkthrough &amp; Output (+25 XP) →
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function filterCaseStudies(cat) {
+      document.querySelectorAll('.case-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'case-filter-btn px-3.5 py-2 rounded-xl bg-burgundy text-champagne font-mono text-xs font-semibold spring-card'
+          : 'case-filter-btn px-3.5 py-2 rounded-xl bg-blushCard text-burgundyDeep font-mono text-xs spring-card';
+      });
+      renderCaseStudies(cat);
+    }
+
+    function updateTaskPreview(completed) {
+      const xp = completed ? 35 : 25;
+      document.getElementById('task-preview-status').textContent = xp + ' XP · ' + (completed ? 'Growing plant' : 'Seedling');
+      document.getElementById('task-preview-output').textContent = JSON.stringify({
+        completed, xp, garden: completed ? 'growing' : 'seedling'
+      }, null, 2);
+    }
+
+    function analyzePassage() {
+      const text = document.getElementById('adna-sample').value.trim();
+      const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu) || [];
+      const output = document.getElementById('adna-out');
+      if (!words.length) {
+        output.textContent = 'Enter a passage to analyze.';
+        return;
+      }
+      const sentences = text.split(/[.!?]+/u).filter((sentence) => /[\p{L}\p{N}]/u.test(sentence));
+      const unique = new Set(words.map((word) => word.toLocaleLowerCase())).size;
+      const average = (words.length / Math.max(1, sentences.length)).toFixed(1);
+      output.textContent = words.length + ' words · ' + sentences.length + (sentences.length === 1 ? ' sentence · ' : ' sentences · ') +
+        average + ' words per sentence · ' + Math.round(unique / words.length * 100) + '% unique words';
+    }
+
+    function openProjectCaseModal(id) {
+      const c = CASE_STUDIES.find((item) => item.id === id) || CASE_STUDIES[0];
+      awardXP(25, `Inspected ${c.title.split('—')[0].trim()}`);
+      document.getElementById('dm-badge').textContent = c.badge;
+      document.getElementById('dm-title').textContent = c.title;
+
+      let interactiveBlock = '';
+      if (c.demoType === 'whatsapp') {
+        interactiveBlock = `
+          <div class="p-4 rounded-2xl bg-blushCard border border-burgundy/20 space-y-3">
+            <p class="font-mono text-xs font-bold text-burgundyDeep">DESI ZAYKA — DIRECT WHATSAPP JOURNEY SIMULATOR</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="document.getElementById('dz-journey-out').textContent='[Step 1 → Menu]: Customer browses Daily Thali & Bulk Catering Menu without aggregator markup.'" class="px-3 py-1.5 rounded-lg bg-burgundy text-champagne font-mono text-xs">1. Menu &amp; Daily Meals</button>
+              <button onclick="document.getElementById('dz-journey-out').textContent='[Step 2 → WhatsApp]: A pre-filled order message would open in WhatsApp for the customer to send.'" class="px-3 py-1.5 rounded-lg bg-white border border-burgundy/25 font-mono text-xs">2. WhatsApp Order</button>
+              <button onclick="document.getElementById('dz-journey-out').textContent='[Step 3 → Review Reply]: Structured, warm kitchen response builds repeat direct trust.'" class="px-3 py-1.5 rounded-lg bg-white border border-burgundy/25 font-mono text-xs">3. Review Reply</button>
+            </div>
+            <p id="dz-journey-out" class="p-3 rounded-xl bg-burgundyDeep text-champagne font-mono text-xs">Click each step to trace the direct ordering customer journey (addressing the 90% platform reliance &amp; 35% commission starting point).</p>
+          </div>
+        `;
+      } else if (c.demoType === 'authordna') {
+        interactiveBlock = `
+          <div class="p-4 rounded-2xl bg-blushCard border border-burgundy/20 space-y-3">
+            <p class="font-mono text-xs font-bold text-burgundyDeep">AUTHORDNA — SAMPLE INPUT &amp; READER DIAGNOSTIC</p>
+            <textarea aria-label="Sample passage" id="adna-sample" rows="2" class="w-full p-2.5 rounded-xl bg-white border border-burgundy/20 text-xs">While adaptive exams shorten testing time, students still need disciplined pacing across multi-step quantitative passages.</textarea>
+            <button onclick="analyzePassage()" class="px-3.5 py-2 rounded-xl bg-burgundy text-champagne font-mono text-xs font-bold">Analyze Sample Passage</button>
+            <p id="adna-out" role="status" class="p-3 rounded-xl bg-burgundyDeep text-champagne font-mono text-xs">Edit the passage and analyze it. This preview calculates basic writing metrics in your browser.</p>
+          </div>
+        `;
+      } else if (c.demoType === 'tasknest') {
+        interactiveBlock = `
+          <div class="p-4 rounded-2xl bg-blushCard border border-burgundy/20 space-y-3">
+            <p class="font-mono text-xs font-bold text-burgundyDeep">TASKNEST · GARDEN AND EXPORT DEMO</p>
+            <label class="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold">
+              <input type="checkbox" onchange="updateTaskPreview(this.checked)" />
+              Review this week’s tasks
+            </label>
+            <p id="task-preview-status" role="status" class="text-xs font-semibold">25 XP · Seedling</p>
+            <pre id="task-preview-output" class="p-3 rounded-xl bg-burgundyDeep text-champagne font-mono text-[11px] overflow-x-auto">{
+  "completed": false,
+  "xp": 25,
+  "garden": "seedling"
+}</pre>
+          </div>
+        `;
+      } else {
+        interactiveBlock = `
+          <div class="p-4 rounded-2xl bg-blushCard border border-burgundy/20 space-y-2">
+            <p class="font-mono text-xs font-bold text-burgundyDeep">FACTCHECKAI — BASELINE EXPERIMENT MATRIX (12 GB RAM CPU)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs">
+              <div class="p-2.5 rounded-xl bg-white border border-burgundy/15">
+                <p class="text-[10px] text-burgundyMid">TF-IDF + LOGREG</p>
+                <p class="font-bold mt-1">Fast Linear Baseline</p>
+                <p class="text-[10px] text-burgundy/75 mt-0.5">Measures surface n-gram cues on LIAR/FEVER</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-burgundy/15">
+                <p class="text-[10px] text-burgundyMid">TF-IDF + RANDOM FOREST</p>
+                <p class="font-bold mt-1">Non-Linear Splits</p>
+                <p class="text-[10px] text-burgundy/75 mt-0.5">Captures sparse keyword co-occurrence</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-burgundyDeep text-champagne">
+                <p class="text-[10px] text-pink-200">MINILM EMBEDDINGS</p>
+                <p class="font-bold mt-1">Dense Semantic Vectors</p>
+                <p class="text-[10px] text-pink-100 mt-0.5">Computed on 12 GB RAM without GPU</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('dm-body').innerHTML = `
+        <p class="leading-relaxed">${c.summary}</p>
+        <ul class="space-y-1.5 text-xs">
+          ${c.highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-burgundyMid font-bold">◆</span><span>${h}</span></li>`).join('')}
+        </ul>
+        ${interactiveBlock}
+        ${c.id === 'tasknest' ? '<a class="underline font-semibold" href="https://mytasknest.pages.dev/">Open TaskNest</a>' : ''}
+        ${c.id === 'authordna' ? '<a class="underline font-semibold" href="https://authordna.onrender.com/">Open AuthorDNA</a>' : ''}
+      `;
+
+      document.getElementById('detail-modal').showModal();
+    }
+
+    function openArticlePreview(index) {
+      const art = PUBLISHED_ARTICLES[index];
+      if (!art) return;
+      awardXP(15, 'Read ACHIVIA Byline');
+      document.getElementById('dm-badge').textContent = art.date;
+      document.getElementById('dm-title').textContent = art.title;
+      document.getElementById('dm-body').innerHTML = `
+        <p class="leading-relaxed">${art.body}</p>
+        <div class="p-4 rounded-2xl bg-blushCard border border-burgundy/20 font-mono text-xs text-burgundyDeep">
+          Author Byline: Barsarani Sahoo • Content Developer &amp; Blog Writer at ACHIVIA (60+ blogs published on site)
+        </div>
+      `;
+      document.getElementById('detail-modal').showModal();
+    }
+
+    function closeDetailModal() { document.getElementById('detail-modal')?.close(); }
+
+    // =========================================================================
+    // 4. KINETIC LAB, DRAGGABLE PASS, CONTACT & CMD PALETTE
+    // =========================================================================
+    function renderTechLab() {
+      const grid = document.getElementById('lab-view-stack');
+      if (!grid) return;
+      grid.innerHTML = TECH_STACK_ITEMS.map((item) => `
+        <button onclick="awardXP(5, 'Inspected ${item.name}')" class="p-4 rounded-2xl bg-burgundy/90 hover:bg-burgundyMid border border-pink-300/25 text-left spring-card">
+          <p class="font-mono text-[10px] text-champagne uppercase">${item.tag}</p>
+          <p class="font-serif text-xl text-white mt-1">${item.name}</p>
+        </button>
+      `).join('');
+    }
+
+    let labOrbitOpen = false;
+    function toggleMotionLabView() {
+      labOrbitOpen = !labOrbitOpen;
+      const thumb = document.getElementById('lab-toggle-thumb');
+      const stackView = document.getElementById('lab-view-stack');
+      const orbitView = document.getElementById('lab-view-orbit');
+      if (thumb) thumb.style.transform = labOrbitOpen ? 'translateX(32px)' : 'translateX(0px)';
+      if (stackView && orbitView) {
+        stackView.classList.toggle('hidden', labOrbitOpen);
+        orbitView.classList.toggle('hidden', !labOrbitOpen);
+      }
+      awardXP(10, 'Toggled Capability Switch');
+    }
+
+    function tiltHeroDeck(e) {
+      const deck = document.getElementById('hero-parallax-deck');
+      if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = deck.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      deck.style.transform = `perspective(1000px) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+    }
+
+    function resetHeroDeck() {
+      const deck = document.getElementById('hero-parallax-deck');
+      if (deck) deck.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+    }
+
+    function dragBuilderPass(e) {
+      const card = e.currentTarget;
+      if (e.button !== 0 || !e.isPrimary || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const pointer = e.pointerId;
+      const startX = e.clientX, startY = e.clientY;
+      let moved = false;
+      const listeners = new AbortController();
+      const { signal } = listeners;
+      card.setPointerCapture(pointer);
+      card.style.transition = 'none';
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== pointer) return;
+        const dx = Math.max(-60, Math.min(60, event.clientX - startX));
+        const dy = Math.max(-45, Math.min(45, event.clientY - startY));
+        moved ||= Math.hypot(dx, dy) > 7;
+        if (moved) card.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) rotate(' + (dx * .14) + 'deg)';
+      }, { signal });
+      const settle = (event) => {
+        if (event.pointerId !== pointer) return;
+        listeners.abort();
+        card.style.transition = 'transform 450ms cubic-bezier(.22, 1.35, .36, 1)';
+        card.style.transform = '';
+        if (moved && event.type === 'pointerup') awardXP(10, 'Dragged builder pass');
+      };
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        card.addEventListener(type, settle, { signal });
+      }
+    }
+
+    function syncContactNote() {
+      const name = document.getElementById('contact-name')?.value.trim() || 'Hiring / Strategy Team';
+      const focus = document.getElementById('contact-focus')?.value || 'Software / Full-Stack Engineering Role';
+      const msg = document.getElementById('contact-msg')?.value.trim() || 'Interested in connecting regarding your projects (Desi Zayka, AuthorDNA, TaskNest, FactCheckAI) and dual-degree background.';
+      const out = document.getElementById('contact-preview');
+      if (out) {
+        out.textContent = `TO: Barsarani Sahoo (REVA B.Tech × IIM Bangalore BBA DBE)\nFROM: ${name}\nTRACK: ${focus}\n----------------------------------------\n${msg}`;
+      }
+    }
+
+    async function copyContactMemo() {
+      const preview = document.getElementById('contact-preview');
+      if (!preview) return;
+      try {
+        await navigator.clipboard.writeText(preview.textContent);
+        showToast('Outreach note copied');
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(preview);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        showToast('Note selected. Use your device’s Copy command.');
+      }
+    }
+
+    function openCmdPalette() {
+      const m = document.getElementById('cmd-modal');
+      if (!m) return;
+      if (!m.open) m.showModal();
+      const inp = document.getElementById('cmd-search-input');
+      if (inp) { inp.value = ''; inp.focus(); }
+      filterCmdItems('');
+    }
+
+    function closeCmdPalette() {
+      const m = document.getElementById('cmd-modal');
+      m?.close();
+    }
+
+    function filterCmdItems(q) {
+      const query = q.toLowerCase().trim();
+      const actions = [
+        { label: 'Case Study: Desi Zayka (IIM Bangalore Blueprint Bharat)', fn: () => { closeCmdPalette(); openProjectCaseModal('desi-zayka'); } },
+        { label: 'Case Study: AuthorDNA (Writing Pattern Analysis)', fn: () => { closeCmdPalette(); openProjectCaseModal('authordna'); } },
+        { label: 'Case Study: TaskNest (React/TS Gamified Garden)', fn: () => { closeCmdPalette(); openProjectCaseModal('tasknest'); } },
+        { label: 'Case Study: FactCheckAI (LIAR & FEVER ML Experiment)', fn: () => { closeCmdPalette(); openProjectCaseModal('factcheck'); } },
+        { label: 'Jump to Kitchen Rush & Signal Decoder Arcade', fn: () => { closeCmdPalette(); document.getElementById('arcade-hub')?.scrollIntoView({ behavior: 'smooth' }); } },
+        { label: 'Jump to Leadership & ACHIVIA (60+ Blogs)', fn: () => { closeCmdPalette(); document.getElementById('leadership')?.scrollIntoView({ behavior: 'smooth' }); } },
+        { label: 'Jump to Dual-Degree Education (9.57 SGPA)', fn: () => { closeCmdPalette(); document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }); } }
+      ];
+      const matches = actions.filter((a) => a.label.toLowerCase().includes(query));
+      const list = document.getElementById('cmd-list');
+      if (!list) return;
+      list.innerHTML = matches.map((m, idx) => `
+        <button id="cmd-row-${idx}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-burgundy font-mono text-xs text-pink-100 flex justify-between">
+          <span>${m.label}</span>
+          <span class="text-champagne">↵</span>
+        </button>
+      `).join('');
+      matches.forEach((m, idx) => {
+        const btn = document.getElementById('cmd-row-' + idx);
+        if (btn) btn.onclick = m.fn;
+      });
+    }
+
+    function showToast(msg) {
+      const old = document.getElementById('toast-banner');
+      if (old) old.remove();
+      const el = document.createElement('div');
+      el.id = 'toast-banner';
+      el.setAttribute('role', 'status');
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-burgundyDeep text-champagne border-2 border-champagne shadow-2xl font-mono text-xs';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function updateISTClock() {
+      const el = document.getElementById('ist-clock');
+      if (!el) return;
+      try {
+        el.textContent = 'BLR • ' + new Date().toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      } catch (e) {
+        el.textContent = 'BLR • IST';
+      }
+    }
+
+    function handleScrollUI() {
+      const bar = document.getElementById('scroll-progress-bar');
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (bar && max > 0) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, top / max))})`;
+
+      const ids = ['overview', 'arcade-hub', 'projects', 'kinetic-lab', 'leadership', 'education'];
+      let active = 'overview';
+      ids.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 180) active = id;
+      });
+      document.querySelectorAll('.dock-pill').forEach((pill) => {
+        pill.classList.toggle('is-active', pill.getAttribute('data-section') === active);
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      }
+    });
+
+    window.addEventListener('scroll', handleScrollUI, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+      updateScoreboardUI();
+      renderCaseStudies('all');
+      renderTechLab();
+      syncContactNote();
+      handleScrollUI();
+    });
+  </script>
+</body>
+</html>
