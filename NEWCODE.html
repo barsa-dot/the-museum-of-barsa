@@ -494,13 +494,18 @@
               <canvas tabindex="0" aria-label="Kitchen Rush game. Use the left and right arrow keys to move." id="route-game-canvas" class="w-full h-56 block cursor-crosshair"></canvas>
               <div id="game1-overlay" class="absolute inset-0 bg-burgundyDeep/85 flex flex-col items-center justify-center p-4 text-center space-y-3">
                 <p class="font-serif text-2xl text-champagne">Kitchen Rush Arcade</p>
-                <p class="font-mono text-[11px] text-pink-200">20s Sprint • Chain direct orders for 2x &amp; 3x combo multipliers</p>
+                <p class="font-mono text-[11px] text-pink-200">Move with your mouse, swipe across the board, or use ← →.</p>
                 <button onclick="startRouteGame()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-champagne to-roseGold text-burgundyDeep font-mono text-xs font-bold spring-card">
                   Launch 20s Rush ▶
                 </button>
               </div>
             </div>
 
+            <div class="grid grid-cols-2 gap-2" aria-label="Kitchen Rush movement controls">
+              <button id="game1-left" type="button" disabled class="min-h-11 rounded-xl border border-champagne/40 bg-burgundy px-3 text-sm font-semibold disabled:opacity-40">← Move left</button>
+              <button id="game1-right" type="button" disabled class="min-h-11 rounded-xl border border-champagne/40 bg-burgundy px-3 text-sm font-semibold disabled:opacity-40">Move right →</button>
+            </div>
+            <p id="game1-feedback" role="status" class="min-h-5 text-center text-xs font-semibold text-champagne">Catch orders to build a combo.</p>
             <div class="flex items-center justify-between font-mono text-xs text-pink-200">
               <span>SCORE: <strong id="game1-score" class="text-champagne">0</strong></span>
               <span>COMBO: <strong id="game1-combo" class="text-coralGlow">1x</strong></span>
@@ -520,29 +525,30 @@
               </span>
             </div>
 
-            <p id="simon-status" class="text-xs text-burgundy/85 font-medium">
-              Watch the 4-node writing signature flash, then repeat the exact sequence to earn +30 XP per round!
+            <p id="simon-status" role="status" class="text-xs text-burgundy/85 font-medium">
+              Watch the pads light up, then tap them in the same order. Use 1–4 when a pad has keyboard focus.
             </p>
 
             <!-- 4 Interactive Pattern Pads -->
             <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-burgundyDeep border border-burgundy">
-              <button id="pad-0" onclick="handleSignalPad(0)" class="h-20 rounded-xl bg-burgundy hover:bg-burgundyMid border-2 border-champagne/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
+              <button id="pad-0" onclick="handleSignalPad(0)" onkeydown="handleSignalKey(event)" class="h-20 rounded-xl bg-burgundy hover:bg-burgundyMid border-2 border-champagne/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
                 01 // SYNTAX
               </button>
-              <button id="pad-1" onclick="handleSignalPad(1)" class="h-20 rounded-xl bg-rose-900 hover:bg-rose-800 border-2 border-pink-300/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
+              <button id="pad-1" onclick="handleSignalPad(1)" onkeydown="handleSignalKey(event)" class="h-20 rounded-xl bg-rose-900 hover:bg-rose-800 border-2 border-pink-300/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
                 02 // CADENCE
               </button>
-              <button id="pad-2" onclick="handleSignalPad(2)" class="h-20 rounded-xl bg-pink-900 hover:bg-pink-800 border-2 border-roseGold/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
+              <button id="pad-2" onclick="handleSignalPad(2)" onkeydown="handleSignalKey(event)" class="h-20 rounded-xl bg-pink-900 hover:bg-pink-800 border-2 border-roseGold/40 text-champagne font-mono text-xs font-bold transition-all active:scale-95">
                 03 // DICTION
               </button>
-              <button id="pad-3" onclick="handleSignalPad(3)" class="h-20 rounded-xl bg-fuchsia-950 hover:bg-fuchsia-900 border-2 border-coralGlow/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
+              <button id="pad-3" onclick="handleSignalPad(3)" onkeydown="handleSignalKey(event)" class="h-20 rounded-xl bg-fuchsia-950 hover:bg-fuchsia-900 border-2 border-coralGlow/40 text-pink-100 font-mono text-xs font-bold transition-all active:scale-95">
                 04 // RHYTHM
               </button>
             </div>
 
-            <button id="simon-start-btn" onclick="startSignalGame()" class="w-full py-2.5 rounded-xl bg-burgundy hover:bg-burgundyMid text-champagne font-mono text-xs font-semibold spring-card">
-              Start Pattern Sequence ▶
+            <button id="simon-start-btn" type="button" onclick="startSignalGame()" class="w-full py-2.5 rounded-xl bg-burgundy hover:bg-burgundyMid text-champagne font-mono text-xs font-semibold spring-card">
+              Start pattern
             </button>
+            <button id="simon-replay" type="button" onclick="playSignalSequence()" hidden class="w-full min-h-11 rounded-xl border border-burgundy/30 text-xs font-semibold">Replay this pattern</button>
           </div>
 
           <!-- LIVE SCOREBOARD STANDINGS (3 Cols) -->
@@ -981,6 +987,7 @@
     let simonUserStep = 0;
     let simonLocked = true;
     let simonRound = 0;
+    let simonRun = 0;
 
     function awardXP(points, reason) {
       sessionXP += points;
@@ -1041,7 +1048,13 @@
     function startRouteGame() {
       const canvas = document.getElementById('route-game-canvas');
       const overlay = document.getElementById('game1-overlay');
-      if (!canvas || !overlay) return;
+      if (!canvas || !overlay || game1Running) return;
+
+      const moveLeft = document.getElementById('game1-left');
+      const moveRight = document.getElementById('game1-right');
+      const feedback = document.getElementById('game1-feedback');
+      moveLeft.disabled = moveRight.disabled = false;
+      feedback.textContent = 'Ready for orders!';
 
       overlay.classList.add('hidden');
       const rect = canvas.getBoundingClientRect();
@@ -1066,13 +1079,19 @@
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         playerX = Math.max(28, Math.min(canvas.width - 28, clientX - b.left));
       };
+      const moveBy = (amount) => {
+        if (game1Running) playerX = Math.max(28, Math.min(canvas.width - 28, playerX + amount));
+      };
+      moveLeft.onclick = () => moveBy(-42);
+      moveRight.onclick = () => moveBy(42);
+      canvas.onmousedown = moveHandler;
       canvas.onmousemove = moveHandler;
       canvas.ontouchmove = moveHandler;
       canvas.onkeydown = (event) => {
         if (!game1Running || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
         event.preventDefault();
         const direction = event.key === 'ArrowLeft' ? -1 : 1;
-        playerX = Math.max(28, Math.min(canvas.width - 28, playerX + direction * 22));
+        moveBy(direction * 22);
       };
       canvas.focus({ preventScroll: true });
 
@@ -1084,6 +1103,8 @@
         if (timeLeft <= 0) {
           clearInterval(game1Timer);
           game1Running = false;
+          moveLeft.disabled = moveRight.disabled = true;
+          feedback.textContent = 'Final score: ' + score + ' points.';
           if (score > game1Best) {
             game1Best = score;
             document.getElementById('game1-best').textContent = game1Best;
@@ -1098,10 +1119,13 @@
         }
       }, 1000);
 
-      let frame = 0;
-      function loop() {
+      let lastFrame = 0, untilSpawn = 366;
+      function loop(now) {
         if (!game1Running) return;
-        frame++;
+        const elapsed = lastFrame ? Math.min(now - lastFrame, 40) : 16.67;
+        lastFrame = now;
+        const step = elapsed / 16.67;
+        untilSpawn -= elapsed;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         // Subtle track line
@@ -1112,7 +1136,8 @@
         ctx.stroke();
 
         // Spawn falling items (WA Order, Gold Bulk Thali, or 35% Fee Trap)
-        if (frame % 22 === 0) {
+        if (untilSpawn <= 0) {
+          untilSpawn += 366;
           const roll = Math.random();
           const type = roll > 0.82 ? 'bulk' : roll > 0.34 ? 'wa' : 'trap';
           items.push({
@@ -1132,9 +1157,9 @@
         // Particles
         for (let p = particles.length - 1; p >= 0; p--) {
           const pt = particles[p];
-          pt.x += pt.vx;
-          pt.y += pt.vy;
-          pt.life -= 1;
+          pt.x += pt.vx * step;
+          pt.y += pt.vy * step;
+          pt.life -= step;
           ctx.fillStyle = pt.color;
           ctx.fillRect(pt.x, pt.y, 3, 3);
           if (pt.life <= 0) particles.splice(p, 1);
@@ -1143,7 +1168,7 @@
         // Update & draw items
         for (let i = items.length - 1; i >= 0; i--) {
           const it = items[i];
-          it.y += it.vy;
+          it.y += it.vy * step;
 
           ctx.fillStyle = it.type === 'bulk' ? '#FBBF24' : it.type === 'wa' ? '#F6D5B0' : '#FB7185';
           ctx.beginPath();
@@ -1160,8 +1185,10 @@
             if (it.type === 'trap') {
               score = Math.max(0, score - 15);
               combo = 1;
+              feedback.textContent = "Fee trap! Combo reset.";
             } else {
               const base = it.type === 'bulk' ? 30 : 15;
+              feedback.textContent = "+" + base * combo + " points · " + (it.type === "bulk" ? "Bulk order" : "Direct order");
               score += base * combo;
               combo = Math.min(4, combo + 1);
             }
@@ -1185,7 +1212,7 @@
 
         game1Raf = requestAnimationFrame(loop);
       }
-      loop();
+      game1Raf = requestAnimationFrame(loop);
     }
 
     // Mini-Game 2: AuthorDNA Neural Signal Pattern Decoder
@@ -1198,15 +1225,27 @@
       }, 340);
     }
 
+    function handleSignalKey(event) {
+      if (!/^[1-4]$/.test(event.key)) return;
+      event.preventDefault();
+      handleSignalPad(Number(event.key) - 1);
+    }
+
     function playSignalSequence() {
       simonLocked = true;
+      const run = ++simonRun;
+      const replay = document.getElementById('simon-replay');
+      replay.hidden = true;
       const statusEl = document.getElementById('simon-status');
       if (statusEl) statusEl.textContent = 'Watch the pattern carefully...';
       simonSequence.forEach((padIdx, step) => {
         setTimeout(() => {
+          if (run !== simonRun) return;
           flashSignalPad(padIdx);
           if (step === simonSequence.length - 1) {
             setTimeout(() => {
+              if (run !== simonRun) return;
+              replay.hidden = false;
               simonLocked = false;
               simonUserStep = 0;
               if (statusEl) statusEl.textContent = `Your turn! Repeat all ${simonSequence.length} signal nodes.`;
@@ -1229,16 +1268,22 @@
       const statusEl = document.getElementById('simon-status');
       if (idx !== simonSequence[simonUserStep]) {
         simonLocked = true;
+        document.getElementById("simon-replay").hidden = true;
         if (statusEl) statusEl.textContent = `Mismatch on node 0${idx + 1}! You cleared ${simonRound - 1} round(s). Press Start to retry.`;
         return;
       }
       simonUserStep += 1;
       if (simonUserStep === simonSequence.length) {
+        simonLocked = true;
+        document.getElementById("simon-replay").hidden = true;
+        const run = ++simonRun;
         awardXP(30, `Signal Decoder Round ${simonRound}`);
         simonRound += 1;
         document.getElementById('simon-round').textContent = simonRound;
         simonSequence.push(Math.floor(Math.random() * 4));
-        setTimeout(playSignalSequence, 650);
+        setTimeout(() => { if (run === simonRun) playSignalSequence(); }, 650);
+      } else if (statusEl) {
+        statusEl.textContent = simonUserStep + " of " + simonSequence.length + " correct. Keep going.";
       }
     }
 
